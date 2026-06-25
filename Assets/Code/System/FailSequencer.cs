@@ -7,7 +7,6 @@ public class FailSequencer : MonoBehaviour
     [SerializeField] private PlayerController _player;
     [SerializeField] private PlayerVisual _visual;
 
-    [Header("멈춤 시간(초)")]
     [SerializeField] private float _fallHold = 0.8f;
     [SerializeField] private float _deathHold = 0.6f;
     [SerializeField] private float _noGoalHold = 0.5f;
@@ -26,7 +25,6 @@ public class FailSequencer : MonoBehaviour
     private IEnumerator Run(FailReason reason)
     {
         _running = true;
-        Time.timeScale = 1f;   // 배속 영향 제거
 
         switch (reason)
         {
@@ -51,6 +49,6 @@ public class FailSequencer : MonoBehaviour
         }
 
         _running = false;
-        GameEvents.FailAnimReady();   // 이제서야 되감기 시작
+        GameEvents.FailAnimReady();
     }
 }
