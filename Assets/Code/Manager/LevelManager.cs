@@ -14,7 +14,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private MapService mapService;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private PlayerController player;
-    [SerializeField] private Transform cameraTarget;   // CameraOrbit의 target
+    [SerializeField] private Transform cameraTarget;
     [SerializeField] private PaletteFilter paletteFilter;
 
     [Header("타일 크기")]
@@ -32,7 +32,6 @@ public class LevelManager : MonoBehaviour
         LoadLevel(_currentIndex);
     }
 
-    // 레벨 로드 총괄: 맵 → 게임매니저 → 플레이어 → 카메라 순서 보장
     public void LoadLevel(int index)
     {
         if (index < 0 || index >= levels.Length)
@@ -48,13 +47,13 @@ public class LevelManager : MonoBehaviour
 
         ClearWorkspaceBlocks();
 
-        mapService.Setup(level);              // 1. 맵 생성
-        gameManager.SetLevel(level);          // 2. 별 평가 기준 전달
+        mapService.Setup(level);            
+        gameManager.SetLevel(level);        
         if (paletteFilter != null) paletteFilter.ApplyFilter(level);
-        player.ResetPlayer(level.StartPos, level.StartDir);  // 3. 플레이어 배치
+        player.ResetPlayer(level.StartPos, level.StartDir); 
         cameraOrbit?.EndCinematic();
-        MoveCameraToCenter(level);            // 4. 카메라 중앙
-        GameEvents.LevelLoaded(level);  // 4. 카메라 중앙
+        MoveCameraToCenter(level);       
+        GameEvents.LevelLoaded(level); 
     }
 
     private void MoveCameraToCenter(LevelDataSO level)
@@ -95,25 +94,23 @@ public class LevelManager : MonoBehaviour
         mapService.ResetMap();
         LevelDataSO level = CurrentLevel;
         player.ResetPlayer(level.StartPos, level.StartDir);
-        gameManager.SetLevel(level); // RetryLevel과 동일하게 별 평가/상태 재설정
+        gameManager.SetLevel(level);
     }
 
     private void ClearWorkspaceBlocks()
     {
-        RectTransform content = Code.Block.Blocks.AbstractBlock.WorkSpaceContent;
+        RectTransform content = AbstractBlock.WorkSpaceContent;
         if (content == null) return;
 
         var toDelete = new List<GameObject>();
         StartBlock start = null;
 
-        // 직계 자식 순회 (체인은 자식의 자식이라 같이 딸려 지워짐)
         foreach (Transform child in content)
         {
-            var block = child.GetComponent<Code.Block.Blocks.AbstractBlock>();
+            var block = child.GetComponent<AbstractBlock>();
             if (block is StartBlock sb)
             {
-                start = sb;          // Start는 남김
-                continue;
+                start = sb;          continue;
             }
             toDelete.Add(child.gameObject);
         }
@@ -121,12 +118,11 @@ public class LevelManager : MonoBehaviour
         foreach (var go in toDelete)
             Destroy(go);
 
-        // Start에 붙어 있던 체인 연결 해제 + 그 체인도 제거
         if (start != null)
         {
             if (start.nextBlock != null)
             {
-                Destroy(start.nextBlock.gameObject); // 체인 루트만 지우면 자식들 통째로
+                Destroy(start.nextBlock.gameObject); 
                 start.nextBlock = null;
             }
             if (start.bottomConnector != null)
@@ -136,7 +132,6 @@ public class LevelManager : MonoBehaviour
             }
         }
 
-        // 편집 선택/클립보드 잔상 정리
         Code.Manager.BlockSelection.Deselect();
     }
 

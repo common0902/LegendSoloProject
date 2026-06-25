@@ -56,7 +56,6 @@ namespace Code.Map
             return arr[pos.y * Width + pos.x];
         }
 
-        // 런타임에 안 주운 별이 남아있는지
         public bool HasRemainingStars()
         {
             for (int i = 0; i < _runtimeTiles.Length; i++)

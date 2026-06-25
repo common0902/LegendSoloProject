@@ -21,12 +21,8 @@ namespace Code.Block
         public bool isConnected = false;
         public AbstractBlock connectedBlock;
 
-        // 외부(ShadowPreview 등)에서 innerContentRect 참조용
         public RectTransform InnerContentRect => innerContentRect;
 
-        /// <summary>
-        /// 이 connector에 블록이 연결될 때 들어갈 부모 트랜스폼.
-        /// </summary>
         public Transform GetTargetParent()
         {
             AbstractBlock parentBlock = GetComponentInParent<AbstractBlock>();
@@ -42,12 +38,6 @@ namespace Code.Block
             }
         }
 
-        /// <summary>
-        /// 이 connector(Bottom)에 block을 연결했을 때 block 루트가 놓일 최종 월드 위치.
-        /// 실제 연결 결과(일반 블록=오프셋 0, ConditionBlock 아래=+BottomSnapOffset)와 일치.
-        /// 섀도우가 이 값을 그대로 써서 시각/실제가 어긋나지 않게 함.
-        /// Inner/Else는 VLG가 배치하므로 여기서 계산하지 않음(ShadowPreview가 별도 처리).
-        /// </summary>
         public Vector3 GetSnapPosition(AbstractBlock block)
         {
             Vector3 offset = block.topConnector.transform.position - block.transform.position;
@@ -57,7 +47,7 @@ namespace Code.Block
             {
                 AbstractBlock parentBlock = GetComponentInParent<AbstractBlock>();
                 if (parentBlock is ConditionBlock cb)
-                    pos.y += cb.BottomSnapOffset; // ConditionBlock 아래 블록만 보정(+18 등)
+                    pos.y += cb.BottomSnapOffset; 
             }
             return pos;
         }
@@ -70,7 +60,6 @@ namespace Code.Block
             AbstractBlock parentBlock = GetComponentInParent<AbstractBlock>();
             if (parentBlock == null) return;
 
-            // connector 위치에 스냅
             Vector3 offset = draggedBlock.topConnector.transform.position
                            - draggedBlock.transform.position;
             draggedBlock.transform.position = transform.position - offset;
