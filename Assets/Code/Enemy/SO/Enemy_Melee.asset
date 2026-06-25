@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25bfbd21bfa16554085e0395b6ec7c10, type: 3}
+  m_Name: Enemy_Melee
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTypeSO
+  <DisplayName>k__BackingField: "\uADFC\uC811"
+  <Prefab>k__BackingField: {fileID: 7609951415432527677, guid: c95a5939995c2e1428df2af6d20bc14b, type: 3}
